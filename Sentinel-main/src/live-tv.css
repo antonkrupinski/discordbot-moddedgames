@@ -1,0 +1,348 @@
+.live-tv-section {
+  padding: 2rem 0;
+}
+
+.page-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #e8f2ff;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.controls-section {
+  margin-bottom: 2rem;
+  padding: 0 2rem;
+}
+
+.filter-controls {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.custom-select {
+  background: #1a2849;
+  border: 1px solid #2c5aa0;
+  color: #e8f2ff;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  min-width: 180px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.custom-select:hover {
+  border-color: #4a90e2;
+  background: #2c5aa0;
+}
+
+.custom-select:focus {
+  outline: none;
+  border-color: #4a90e2;
+  box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2);
+}
+
+.tv-layout {
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: 2rem;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.video-player-container {
+  background: linear-gradient(145deg, #1a2849, #0f1829);
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 0 20px rgba(74, 144, 226, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.video-player {
+  width: 100%;
+  height: 600px;
+  background: #0a0a0a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+#video-element {
+  display: none;
+}
+
+#video-element.active {
+  display: block;
+}
+
+#player-placeholder.hidden {
+  display: none;
+}
+
+.player-placeholder {
+  text-align: center;
+  color: #747373;
+}
+
+.placeholder-content h3 {
+  color: #e8f2ff;
+  margin-bottom: 0.5rem;
+  font-size: 1.5rem;
+}
+
+.placeholder-content p {
+  color: #a0c4ff;
+  font-size: 1rem;
+}
+
+.video-player iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.player-info {
+  padding: 1.5rem;
+  background: #2c5aa0;
+  background: linear-gradient(135deg, #1a2849 0%, #2c5aa0 100%);
+}
+
+.player-info h3 {
+  color: #e8f2ff;
+  margin: 0 0 0.5rem 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.player-info p {
+  color: #a0c4ff;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.channels-section {
+  background: linear-gradient(145deg, #1a2849, #0f1829);
+  border-radius: 15px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  max-height: 700px;
+  overflow-y: auto;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.channels-section .section-title {
+  color: #e8f2ff;
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #2c5aa0;
+}
+
+.channels-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.channel-item {
+  background: linear-gradient(135deg, #2c5aa0, #4a90e2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 1rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+}
+
+.channel-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transition: left 0.5s;
+}
+
+.channel-item::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(0, 255, 255, 0.1), rgba(157, 78, 221, 0.1));
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: -1;
+}
+
+.channel-item:hover::before {
+  left: 100%;
+}
+
+.channel-item:hover::after {
+  opacity: 1;
+  animation: channelPulse 1.5s ease-in-out infinite;
+}
+
+.channel-item:hover {
+  background: linear-gradient(135deg, #4a90e2, #5ba3f5);
+  transform: translateX(8px) scale(1.03) rotateY(5deg);
+  box-shadow: 0 8px 25px rgba(74, 144, 226, 0.3), 0 0 15px rgba(255, 255, 255, 0.1), 0 0 20px rgba(0, 255, 255, 0.2);
+  border-radius: 16px;
+}
+
+@keyframes channelPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.8;
+  }
+}
+
+.channel-item.active {
+  background: #4a90e2;
+  border-color: #5cb3f7;
+  box-shadow: 0 0 0 2px rgba(92, 179, 247, 0.3);
+}
+
+.channel-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 6px;
+  object-fit: contain;
+  background: #1a2849;
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.channel-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.channel-name {
+  color: #e8f2ff;
+  font-weight: 600;
+  font-size: 1rem;
+  margin: 0 0 0.25rem 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.channel-details {
+  color: #a0c4ff;
+  font-size: 0.85rem;
+  margin: 0;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.channel-country {
+  background: rgba(74, 144, 226, 0.2);
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+}
+
+.channel-category {
+  background: rgba(160, 196, 255, 0.2);
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+}
+
+.loading {
+  text-align: center;
+  color: #a0c4ff;
+  padding: 2rem;
+  font-size: 1.1rem;
+}
+
+.no-channels {
+  text-align: center;
+  color: #747373;
+  padding: 2rem;
+  font-style: italic;
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+  .tv-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+  }
+
+  .channels-section {
+    max-height: 400px;
+  }
+}
+
+@media (max-width: 768px) {
+  .filter-controls {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .custom-select {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .tv-layout {
+    padding: 0 1rem;
+    gap: 1rem;
+  }
+
+  .video-player {
+    height: 300px;
+  }
+
+  .page-title {
+    font-size: 2rem;
+  }
+}
+
+/* Custom scrollbar for channels section */
+.channels-section::-webkit-scrollbar {
+  width: 8px;
+}
+
+.channels-section::-webkit-scrollbar-track {
+  background: #1a2849;
+  border-radius: 4px;
+}
+
+.channels-section::-webkit-scrollbar-thumb {
+  background: #4a90e2;
+  border-radius: 4px;
+}
+
+.channels-section::-webkit-scrollbar-thumb:hover {
+  background: #5cb3f7;
+}

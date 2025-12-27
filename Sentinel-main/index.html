@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-adsense-account" content="ca-pub-8510459239559806">
+  <title>Sentinel - Movies, TV and More</title>
+  <link rel="icon" type="image/png" href="/sentinel-logo.png">
+  <link rel="apple-touch-icon" href="/sentinel-logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/style.css" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8ZGF9FRWXN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-8ZGF9FRWXN');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8510459239559806"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="header-content">
+      <div class="logo-section">
+        <h1 class="logo">Sentinel</h1>
+        <div class="nav-links">
+          <a href="/" class="tagline-link active">
+            <span class="tagline">Movies, TV and More</span>
+          </a>
+          <a href="/news" class="nav-link">News</a>
+          <a href="/live-tv" class="nav-link">Live TV</a>
+          <a href="/music" class="nav-link">Music</a>
+        </div>
+      </div>
+      <div class="search-section">
+        <input type="text" id="search-input" placeholder="Search for a movie/TV show..." />
+        <button id="search-btn">🔍</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section id="popular-movies" class="media-section">
+      <h2 class="section-title">Popular Movies</h2>
+      <div class="media-grid" id="popular-movies-grid"></div>
+    </section>
+
+    <section id="top-rated-movies" class="media-section">
+      <h2 class="section-title">Top Rated Movies</h2>
+      <div class="media-grid" id="top-rated-movies-grid"></div>
+    </section>
+
+    <section id="top-tv-shows" class="media-section">
+      <h2 class="section-title">Top TV Shows</h2>
+      <div class="media-grid" id="top-tv-shows-grid"></div>
+    </section>
+
+    <section id="now-playing-movies" class="media-section">
+      <h2 class="section-title">Now Playing Movies</h2>
+      <div class="media-grid" id="now-playing-movies-grid"></div>
+    </section>
+
+    <section id="anime" class="media-section">
+      <h2 class="section-title">Anime</h2>
+      <div class="media-grid" id="anime-grid"></div>
+    </section>
+
+    <section id="drama" class="media-section">
+      <h2 class="section-title">Drama</h2>
+      <div class="media-grid" id="drama-grid"></div>
+    </section>
+
+    <section id="crime" class="media-section">
+      <h2 class="section-title">Crime</h2>
+      <div class="media-grid" id="crime-grid"></div>
+    </section>
+
+    <section id="thriller" class="media-section">
+      <h2 class="section-title">Thriller</h2>
+      <div class="media-grid" id="thriller-grid"></div>
+    </section>
+  </main>
+
+  <!-- Movie/TV Detail Modal -->
+  <div id="detail-modal" class="modal hidden">
+    <div class="modal-content">
+      <button id="close-modal" class="close-btn">×</button>
+      <div id="detail-content"></div>
+    </div>
+  </div>
+
+  <!-- Video Player Modal -->
+  <div id="player-modal" class="modal hidden">
+    <div class="player-content">
+      <button id="close-player" class="close-btn">×</button>
+      <div id="video-player"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-main">
+        <div class="footer-copyright">
+          © 2025 Sentinel owned by Helix. All rights reserved.
+        </div>
+        <div class="footer-links">
+          <a href="/dmca.html">DMCA</a>
+          <a href="/disclaimer.html">Disclaimer</a>
+          <a href="/terms-of-use.html">Terms of Use</a>
+          <a href="/credits.html">Credits</a>
+          <a href="https://discord.gg/Gv4rVt2SJp" target="_blank" rel="noopener noreferrer">Discord</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script crossorigin="anonymous" src="//unpkg.com/same-runtime/dist/index.global.js"></script>
+  <script type="module" src="/src/main.ts"></script>
+  <script>
+    let popupOpened = false;
+    document.addEventListener('click', function() {
+      if (!popupOpened) {
+        window.open('https://otieu.com/4/10370460', '_blank');
+        popupOpened = true;
+      }
+    }, { once: true });
+  </script>
+</body>
+</html>

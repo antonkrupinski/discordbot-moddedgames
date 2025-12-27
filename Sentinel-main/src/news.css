@@ -1,0 +1,215 @@
+.nav-link.active {
+  background: rgba(74, 144, 226, 0.3);
+  color: #4a90e2;
+  border: 1px solid rgba(74, 144, 226, 0.5);
+}
+
+.page-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #e8f2ff;
+  margin-bottom: 2rem;
+  text-align: center;
+  background: linear-gradient(45deg, #4a90e2, #5ba3f5);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+  padding: 1rem 0;
+}
+
+.news-card {
+  background: linear-gradient(145deg, #1a2849, #0f1829);
+  border-radius: 15px;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 400px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.news-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: #4a90e2;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3), 0 0 25px rgba(74, 144, 226, 0.2), 0 0 15px rgba(255, 255, 255, 0.1);
+}
+
+.news-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: all 0.3s ease;
+}
+
+.news-card:hover .news-image {
+  filter: brightness(1.1);
+}
+
+.news-content {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.news-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  font-size: 0.8rem;
+}
+
+.news-source {
+  background: rgba(74, 144, 226, 0.8);
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 15px;
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
+.news-date {
+  color: #a0c4ff;
+  font-weight: 500;
+}
+
+.news-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #e8f2ff;
+  margin-bottom: 0.75rem;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.news-description {
+  color: #a0c4ff;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  flex-grow: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.news-placeholder {
+  background: linear-gradient(135deg, #2c5aa0, #4a90e2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.news-section #search-input {
+  background: rgba(44, 90, 160, 0.2);
+  border: 2px solid #2c5aa0;
+  border-radius: 25px;
+  padding: 0.75rem 1.5rem;
+  color: #e8f2ff;
+  font-size: 1rem;
+  width: 300px;
+  transition: all 0.3s ease;
+}
+
+.loading,
+.news-loading,
+.news-error {
+  text-align: center;
+  padding: 2rem;
+  color: #4a90e2;
+  font-size: 1.2rem;
+  grid-column: 1 / -1;
+  background: linear-gradient(145deg, #1a2849, #0f1829);
+  border-radius: 12px;
+  border: 2px solid #2c5aa0;
+}
+
+.news-error {
+  color: #e74c3c;
+  border-color: #e74c3c;
+}
+
+.news-error h3 {
+  color: #e74c3c;
+  margin-bottom: 1rem;
+  font-size: 1.4rem;
+}
+
+.news-error p {
+  color: #a0c4ff;
+  margin-bottom: 0.75rem;
+  font-size: 1rem;
+}
+
+.retry-btn {
+  background: linear-gradient(135deg, #4a90e2, #5ba3f5);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 25px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 1rem;
+}
+
+.retry-btn:hover {
+  background: linear-gradient(135deg, #5ba3f5, #6bb3ff);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(74, 144, 226, 0.4);
+}
+
+/* Responsive design for news */
+@media (max-width: 768px) {
+  .news-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .page-title {
+    font-size: 2rem;
+  }
+
+  .news-card {
+    height: auto;
+    min-height: 350px;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-title {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .news-content {
+    padding: 1rem;
+  }
+
+  .news-title {
+    font-size: 1rem;
+  }
+
+  .news-description {
+    font-size: 0.85rem;
+  }
+}
